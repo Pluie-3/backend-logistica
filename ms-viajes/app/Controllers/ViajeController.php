@@ -9,7 +9,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 
 class ViajeController
 {
-    private const ESTADOS_VALIDOS = ['programado', 'en_curso', 'completado', 'cancelado'];
+    private const ESTADOS_VALIDOS = ['programado', 'en_transito', 'retrasado', 'finalizado', 'cancelado'];
 
     public function index(Request $request, Response $response): Response
     {
@@ -55,9 +55,16 @@ class ViajeController
             ], 404);
         }
 
+        $seguimientos = Capsule::table('seguimientos_viajes')
+            ->where('programacion_viaje_id', $viaje->id)
+            ->orderBy('fecha', 'asc')
+            ->orderBy('hora', 'asc')
+            ->get();
+
         return $this->json($response, [
-            'success' => true,
-            'data'    => $viaje
+            'success'      => true,
+            'data'         => $viaje,
+            'seguimientos' => $seguimientos
         ]);
     }
 
@@ -95,7 +102,7 @@ class ViajeController
         if (!in_array($estado, self::ESTADOS_VALIDOS, true)) {
             return $this->json($response, [
                 'success' => false,
-                'message' => 'Estado inválido. Use: programado, en_curso, completado o cancelado'
+                'message' => 'Estado inválido. Use: programado, en_transito, retrasado, finalizado o cancelado'
             ], 400);
         }
 
@@ -136,15 +143,16 @@ class ViajeController
             ], 400);
         }
 
-        if (isset($vehiculo->capacidad_kg) && $pesoCarga > (float) $vehiculo->capacidad_kg) {
+        $capacidadVehiculo = (float) ($vehiculo->capacidad_carga ?? $vehiculo->capacidad_kg ?? 0);
+        if ($capacidadVehiculo > 0 && $pesoCarga > $capacidadVehiculo) {
             return $this->json($response, [
                 'success' => false,
-                'message' => "El peso de la carga ({$pesoCarga} kg) supera la capacidad del vehículo ({$vehiculo->capacidad_kg} kg)"
+                'message' => "El peso de la carga ({$pesoCarga} kg) supera la capacidad del vehículo ({$capacidadVehiculo} kg)"
             ], 400);
         }
 
         $ruta = Capsule::connection('rutas')->table('rutas')->where('id', $rutaId)->first();
-        if (!$ruta || $ruta->estado !== 'activa') {
+        if (!$ruta || !in_array($ruta->estado, ['activa', 'activo'], true)) {
             return $this->json($response, [
                 'success' => false,
                 'message' => 'La ruta seleccionada no existe o no está activa'
@@ -163,6 +171,16 @@ class ViajeController
             'peso_carga_kg'          => $pesoCarga,
             'observaciones'          => trim($data['observaciones'] ?? ''),
             'estado'                 => $estado
+        ]);
+
+        Capsule::table('seguimientos_viajes')->insert([
+            'programacion_viaje_id' => $viaje->id,
+            'fecha'                 => date('Y-m-d'),
+            'hora'                  => date('H:i:s'),
+            'estado'                => $estado,
+            'novedad'               => 'Viaje programado en el sistema',
+            'created_at'            => date('Y-m-d H:i:s'),
+            'updated_at'            => date('Y-m-d H:i:s')
         ]);
 
         return $this->json($response, [
@@ -195,7 +213,7 @@ class ViajeController
         if (!in_array($estado, self::ESTADOS_VALIDOS, true)) {
             return $this->json($response, [
                 'success' => false,
-                'message' => 'Estado inválido. Use: programado, en_curso, completado o cancelado'
+                'message' => 'Estado inválido. Use: programado, en_transito, retrasado, finalizado o cancelado'
             ], 400);
         }
 
@@ -247,21 +265,32 @@ class ViajeController
 
         $data = (array) $request->getParsedBody();
         $estado = trim($data['estado'] ?? '');
+        $novedad = trim($data['novedad'] ?? "Cambio de estado a {$estado}");
 
         if (!in_array($estado, self::ESTADOS_VALIDOS, true)) {
             return $this->json($response, [
                 'success' => false,
-                'message' => 'Estado inválido. Use: programado, en_curso, completado o cancelado'
+                'message' => 'Estado inválido. Use: programado, en_transito, retrasado, finalizado o cancelado'
             ], 400);
         }
 
         $viaje->estado = $estado;
 
-        if ($estado === 'completado' && empty($viaje->fecha_llegada_real)) {
+        if ($estado === 'finalizado' && empty($viaje->fecha_llegada_real)) {
             $viaje->fecha_llegada_real = date('Y-m-d H:i:s');
         }
 
         $viaje->save();
+
+        Capsule::table('seguimientos_viajes')->insert([
+            'programacion_viaje_id' => $viaje->id,
+            'fecha'                 => date('Y-m-d'),
+            'hora'                  => date('H:i:s'),
+            'estado'                => $estado,
+            'novedad'               => $novedad,
+            'created_at'            => date('Y-m-d H:i:s'),
+            'updated_at'            => date('Y-m-d H:i:s')
+        ]);
 
         return $this->json($response, [
             'success' => true,
