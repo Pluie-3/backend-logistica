@@ -10,13 +10,10 @@ class Vehiculo extends Model
 
     protected $fillable = [
         'placa',
-        'marca',
+        'tipo_vehiculo',
+        'capacidad_carga',
         'modelo',
-        'anio',
-        'tipo',
-        'capacidad_kg',
-        'fecha_vencimiento_soat',
-        'fecha_vencimiento_tecnomecanica',
+        'marca',
         'estado'
     ];
 }

@@ -1,4 +1,6 @@
 **/vendor/
 vendor/
 composer.lock
-.env
+.env**/composer.lock
+.DS_Store
+Thumbs.db

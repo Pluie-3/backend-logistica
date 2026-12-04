@@ -19,8 +19,9 @@ class VehiculoController
             $query->where('placa', 'LIKE', '%' . strtoupper(trim($params['placa'])) . '%');
         }
 
-        if (!empty($params['tipo'])) {
-            $query->where('tipo', 'LIKE', '%' . trim($params['tipo']) . '%');
+        $tipoFiltro = $params['tipo_vehiculo'] ?? $params['tipo'] ?? '';
+        if (!empty($tipoFiltro)) {
+            $query->where('tipo_vehiculo', 'LIKE', '%' . trim($tipoFiltro) . '%');
         }
 
         if (!empty($params['estado'])) {
@@ -56,25 +57,19 @@ class VehiculoController
     {
         $data = (array) $request->getParsedBody();
 
-        $campos = [
-            'placa', 'marca', 'modelo', 'anio', 'tipo',
-            'capacidad_kg', 'fecha_vencimiento_soat', 'fecha_vencimiento_tecnomecanica'
-        ];
+        $placa     = strtoupper(trim((string) ($data['placa'] ?? '')));
+        $marca     = trim((string) ($data['marca'] ?? ''));
+        $modelo    = trim((string) ($data['modelo'] ?? ''));
+        $tipo      = trim((string) ($data['tipo_vehiculo'] ?? $data['tipo'] ?? ''));
+        $capacidad = (float) ($data['capacidad_carga'] ?? $data['capacidad_kg'] ?? 0);
+        $estado    = trim((string) ($data['estado'] ?? 'disponible'));
 
-        foreach ($campos as $campo) {
-            if (empty(trim((string) ($data[$campo] ?? '')))) {
-                return $this->json($response, [
-                    'success' => false,
-                    'message' => "El campo {$campo} es obligatorio"
-                ], 400);
-            }
+        if ($placa === '' || $marca === '' || $modelo === '' || $tipo === '') {
+            return $this->json($response, [
+                'success' => false,
+                'message' => 'Los campos placa, marca, modelo y tipo de vehículo son obligatorios'
+            ], 400);
         }
-
-        $placa     = strtoupper(trim($data['placa']));
-        $capacidad = (float) $data['capacidad_kg'];
-        $soat      = trim($data['fecha_vencimiento_soat']);
-        $tecno     = trim($data['fecha_vencimiento_tecnomecanica']);
-        $estado    = trim($data['estado'] ?? 'disponible');
 
         if (!in_array($estado, self::ESTADOS_VALIDOS, true)) {
             return $this->json($response, [
@@ -86,18 +81,18 @@ class VehiculoController
         if ($capacidad <= 0) {
             return $this->json($response, [
                 'success' => false,
-                'message' => 'La capacidad en kg debe ser mayor a 0'
+                'message' => 'La capacidad de carga debe ser mayor a 0'
             ], 400);
         }
 
-        if ($soat < date('Y-m-d')) {
+        if (!empty($data['fecha_vencimiento_soat']) && trim($data['fecha_vencimiento_soat']) < date('Y-m-d')) {
             return $this->json($response, [
                 'success' => false,
                 'message' => 'El SOAT del vehículo está vencido'
             ], 400);
         }
 
-        if ($tecno < date('Y-m-d')) {
+        if (!empty($data['fecha_vencimiento_tecnomecanica']) && trim($data['fecha_vencimiento_tecnomecanica']) < date('Y-m-d')) {
             return $this->json($response, [
                 'success' => false,
                 'message' => 'La revisión tecnomecánica está vencida'
@@ -112,15 +107,12 @@ class VehiculoController
         }
 
         $vehiculo = Vehiculo::create([
-            'placa'                           => $placa,
-            'marca'                           => trim($data['marca']),
-            'modelo'                          => trim($data['modelo']),
-            'anio'                            => (int) $data['anio'],
-            'tipo'                            => trim($data['tipo']),
-            'capacidad_kg'                    => $capacidad,
-            'fecha_vencimiento_soat'          => $soat,
-            'fecha_vencimiento_tecnomecanica' => $tecno,
-            'estado'                          => $estado
+            'placa'           => $placa,
+            'tipo_vehiculo'   => $tipo,
+            'capacidad_carga' => $capacidad,
+            'modelo'          => $modelo,
+            'marca'           => $marca,
+            'estado'          => $estado
         ]);
 
         return $this->json($response, [
@@ -143,11 +135,14 @@ class VehiculoController
 
         $data = (array) $request->getParsedBody();
 
-        $placa     = strtoupper(trim($data['placa'] ?? $vehiculo->placa));
-        $capacidad = isset($data['capacidad_kg']) ? (float) $data['capacidad_kg'] : (float) $vehiculo->capacidad_kg;
-        $soat      = trim($data['fecha_vencimiento_soat'] ?? $vehiculo->fecha_vencimiento_soat);
-        $tecno     = trim($data['fecha_vencimiento_tecnomecanica'] ?? $vehiculo->fecha_vencimiento_tecnomecanica);
-        $estado    = trim($data['estado'] ?? $vehiculo->estado);
+        $placa     = strtoupper(trim((string) ($data['placa'] ?? $vehiculo->placa)));
+        $marca     = trim((string) ($data['marca'] ?? $vehiculo->marca));
+        $modelo    = trim((string) ($data['modelo'] ?? $vehiculo->modelo));
+        $tipo      = trim((string) ($data['tipo_vehiculo'] ?? $data['tipo'] ?? $vehiculo->tipo_vehiculo));
+        $capacidad = isset($data['capacidad_carga']) || isset($data['capacidad_kg'])
+            ? (float) ($data['capacidad_carga'] ?? $data['capacidad_kg'])
+            : (float) $vehiculo->capacidad_carga;
+        $estado    = trim((string) ($data['estado'] ?? $vehiculo->estado));
 
         if (!in_array($estado, self::ESTADOS_VALIDOS, true)) {
             return $this->json($response, [
@@ -159,21 +154,7 @@ class VehiculoController
         if ($capacidad <= 0) {
             return $this->json($response, [
                 'success' => false,
-                'message' => 'La capacidad en kg debe ser mayor a 0'
-            ], 400);
-        }
-
-        if ($soat < date('Y-m-d')) {
-            return $this->json($response, [
-                'success' => false,
-                'message' => 'La fecha de vencimiento del SOAT no puede estar vencida'
-            ], 400);
-        }
-
-        if ($tecno < date('Y-m-d')) {
-            return $this->json($response, [
-                'success' => false,
-                'message' => 'La fecha de la revisión tecnomecánica no puede estar vencida'
+                'message' => 'La capacidad de carga debe ser mayor a 0'
             ], 400);
         }
 
@@ -185,15 +166,12 @@ class VehiculoController
         }
 
         $vehiculo->update([
-            'placa'                           => $placa,
-            'marca'                           => trim($data['marca'] ?? $vehiculo->marca),
-            'modelo'                          => trim($data['modelo'] ?? $vehiculo->modelo),
-            'anio'                            => isset($data['anio']) ? (int) $data['anio'] : $vehiculo->anio,
-            'tipo'                            => trim($data['tipo'] ?? $vehiculo->tipo),
-            'capacidad_kg'                    => $capacidad,
-            'fecha_vencimiento_soat'          => $soat,
-            'fecha_vencimiento_tecnomecanica' => $tecno,
-            'estado'                          => $estado
+            'placa'           => $placa,
+            'tipo_vehiculo'   => $tipo,
+            'capacidad_carga' => $capacidad,
+            'modelo'          => $modelo,
+            'marca'           => $marca,
+            'estado'          => $estado
         ]);
 
         return $this->json($response, [
@@ -215,7 +193,7 @@ class VehiculoController
         }
 
         $data = (array) $request->getParsedBody();
-        $estado = trim($data['estado'] ?? '');
+        $estado = trim((string) ($data['estado'] ?? ''));
 
         if (!in_array($estado, self::ESTADOS_VALIDOS, true)) {
             return $this->json($response, [
