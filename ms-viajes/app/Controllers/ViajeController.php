@@ -152,10 +152,10 @@ class ViajeController
         }
 
         $ruta = Capsule::connection('rutas')->table('rutas')->where('id', $rutaId)->first();
-        if (!$ruta || !in_array($ruta->estado, ['activa', 'activo'], true)) {
+        if (!$ruta) {
             return $this->json($response, [
                 'success' => false,
-                'message' => 'La ruta seleccionada no existe o no está activa'
+                'message' => 'La ruta seleccionada no existe'
             ], 400);
         }
 

@@ -13,6 +13,6 @@ return function (App $app): void {
         $group->get('/{id}', [$controller, 'show']);
         $group->post('', [$controller, 'store']);
         $group->put('/{id}', [$controller, 'update']);
-        $group->patch('/{id}/estado', [$controller, 'cambiarEstado']);
+        $group->delete('/{id}', [$controller, 'destroy']);
     })->add(new AuthMiddleware());
 };
