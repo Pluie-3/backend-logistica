@@ -80,6 +80,17 @@ class RutaController
             ], 400);
         }
 
+        $duplicada = Ruta::whereRaw('LOWER(ciudad_origen) = ?', [strtolower($origen)])
+            ->whereRaw('LOWER(ciudad_destino) = ?', [strtolower($destino)])
+            ->exists();
+
+        if ($duplicada) {
+            return $this->json($response, [
+                'success' => false,
+                'message' => 'Ya existe una ruta registrada con ese mismo origen y destino'
+            ], 409);
+        }
+
         $ruta = Ruta::create([
             'ciudad_origen'   => $origen,
             'ciudad_destino'  => $destino,

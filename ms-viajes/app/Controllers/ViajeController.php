@@ -128,10 +128,10 @@ class ViajeController
         }
 
         $conductor = Capsule::connection('conductores')->table('conductores')->where('id', $conductorId)->first();
-        if (!$conductor || $conductor->estado !== 'activo') {
+        if (!$conductor || $conductor->estado !== 'disponible') {
             return $this->json($response, [
                 'success' => false,
-                'message' => 'El conductor seleccionado no existe o no está activo'
+                'message' => 'El conductor seleccionado no existe o no está disponible'
             ], 400);
         }
 
@@ -271,6 +271,20 @@ class ViajeController
             return $this->json($response, [
                 'success' => false,
                 'message' => 'Estado inválido. Use: programado, en_transito, retrasado, finalizado o cancelado'
+            ], 400);
+        }
+
+        if ($viaje->estado === 'cancelado' && $estado === 'en_transito') {
+            return $this->json($response, [
+                'success' => false,
+                'message' => 'No se puede iniciar un viaje que ha sido cancelado'
+            ], 400);
+        }
+
+        if ($estado === 'finalizado' && !in_array($viaje->estado, ['en_transito', 'retrasado'], true)) {
+            return $this->json($response, [
+                'success' => false,
+                'message' => 'No se puede finalizar un viaje que aún no ha sido iniciado'
             ], 400);
         }
 
