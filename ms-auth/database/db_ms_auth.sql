@@ -56,7 +56,7 @@ CREATE TABLE `usuarios` (
 
 LOCK TABLES `usuarios` WRITE;
 /*!40000 ALTER TABLE `usuarios` DISABLE KEYS */;
-INSERT INTO `usuarios` VALUES (1,'Administrador General','admin@logitrans.com','admin','admin123','administrador',NULL,0,'activo','2026-11-21 17:53:05','2026-12-05 01:24:04'),(2,'Operador Logistico','logistica@logitrans.com','logistica','logistica123','logistica','1d67f5592199db066415760aa657b3a22e49c7f6af749323b2b3b67bd514f475',1,'activo','2026-11-21 17:53:05','2026-12-05 01:24:24');
+INSERT INTO `usuarios` VALUES (1,'Administrador General','admin@logitrans.com','admin','admin123','administrador',NULL,0,'activo','2026-11-21 17:53:05','2026-12-05 01:24:04'),(2,'Operador Logistico','logistica@logitrans.com','logistica','logistica123','logistica',NULL,0,'activo','2026-11-21 17:53:05','2026-12-05 01:24:24');
 /*!40000 ALTER TABLE `usuarios` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -69,4 +69,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04 16:21:57
+-- Dump completed on 2026-12-04 16:42:38

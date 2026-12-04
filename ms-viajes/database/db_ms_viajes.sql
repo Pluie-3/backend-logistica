@@ -88,7 +88,7 @@ CREATE TABLE `seguimientos_viajes` (
 
 LOCK TABLES `seguimientos_viajes` WRITE;
 /*!40000 ALTER TABLE `seguimientos_viajes` DISABLE KEYS */;
-INSERT INTO `seguimientos_viajes` VALUES (1,1,'2026-06-15','06:00:00','en_transito','Vehiculo inicia recorrido hacia Medellin','2026-11-21 17:55:17','2026-11-21 17:55:17'),(2,1,'2026-06-15','10:30:00','retrasado','Retraso por trafico en carretera','2026-11-21 17:55:17','2026-11-21 17:55:17'),(3,2,'2026-12-04','20:05:47','programado','Viaje programado en el sistema','2026-12-05 01:05:47','2026-12-05 01:05:47'),(4,1,'2026-12-04','20:06:26','finalizado','jkj','2026-12-05 01:06:26','2026-12-05 01:06:26'),(5,1,'2026-12-04','20:23:12','retrasado','kjk','2026-12-05 01:23:12','2026-12-05 01:23:12'),(6,2,'2026-12-04','20:25:43','retrasado','dgshrh','2026-12-05 01:25:43','2026-12-05 01:25:43'),(7,1,'2026-12-04','20:26:04','cancelado','dgdgd','2026-12-05 01:26:04','2026-12-05 01:26:04');
+INSERT INTO `seguimientos_viajes` VALUES (1,1,'2026-06-15','06:00:00','en_transito','Vehiculo inicia recorrido hacia Medellin','2026-11-21 17:55:17','2026-11-21 17:55:17'),(2,1,'2026-06-15','10:30:00','retrasado','Retraso por trafico en carretera','2026-11-21 17:55:17','2026-11-21 17:55:17');
 /*!40000 ALTER TABLE `seguimientos_viajes` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -101,4 +101,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04 16:21:58
+-- Dump completed on 2026-12-04 16:42:38

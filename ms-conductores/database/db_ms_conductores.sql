@@ -58,7 +58,7 @@ CREATE TABLE `conductores` (
 
 LOCK TABLES `conductores` WRITE;
 /*!40000 ALTER TABLE `conductores` DISABLE KEYS */;
-INSERT INTO `conductores` VALUES (1,'Carlos','Ramirez','1000123456','3001234567','carlos@logitrans.com','LIC-1001','C2','2027-05-10','disponible','2026-11-21 17:54:09','2026-11-21 17:54:09'),(2,'Andres','Martinez','1000789456','3014567890','andres@logitrans.com','LIC-1002','C3','2026-12-15','inactivo','2026-11-21 17:54:09','2026-12-05 01:04:35'),(3,'pepe','ramirez','1000999888','558216555','juliana@gmail.com','LIC9001','C1','2028-06-06','inactivo','2026-12-05 00:48:00','2026-12-05 01:04:19');
+INSERT INTO `conductores` VALUES (1,'Carlos','Ramirez','1000123456','3001234567','carlos@logitrans.com','LIC-1001','C2','2027-05-10','disponible','2026-11-21 17:54:09','2026-11-21 17:54:09'),(2,'Andres','Martinez','1000789456','3014567890','andres@logitrans.com','LIC-1002','C3','2026-12-15','disponible','2026-11-21 17:54:09','2026-12-05 01:04:35');
 /*!40000 ALTER TABLE `conductores` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -71,4 +71,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04 16:21:58
+-- Dump completed on 2026-12-04 16:42:38

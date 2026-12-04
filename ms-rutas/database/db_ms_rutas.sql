@@ -84,7 +84,7 @@ CREATE TABLE `rutas` (
 
 LOCK TABLES `rutas` WRITE;
 /*!40000 ALTER TABLE `rutas` DISABLE KEYS */;
-INSERT INTO `rutas` VALUES (1,'Bogota','Medellin',420.00,'8 horas','Ruta principal nacional','2026-11-21 17:54:36','2026-11-21 17:54:36'),(2,'Tunja','Bogota',150.00,'3 horas','Ruta regional','2026-11-21 17:54:36','2026-11-21 17:54:36'),(3,'rea','medellin',55455.00,'8','','2026-12-05 01:02:51','2026-12-05 01:02:51'),(4,'bogota','cali',460.00,'9','','2026-12-05 01:03:29','2026-12-05 01:03:29');
+INSERT INTO `rutas` VALUES (1,'Bogota','Medellin',420.00,'8 horas','Ruta principal nacional','2026-11-21 17:54:36','2026-11-21 17:54:36'),(2,'Tunja','Bogota',150.00,'3 horas','Ruta regional','2026-11-21 17:54:36','2026-11-21 17:54:36');
 /*!40000 ALTER TABLE `rutas` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -97,4 +97,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04 16:21:58
+-- Dump completed on 2026-12-04 16:42:38

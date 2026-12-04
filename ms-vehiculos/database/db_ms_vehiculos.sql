@@ -53,7 +53,7 @@ CREATE TABLE `vehiculos` (
 
 LOCK TABLES `vehiculos` WRITE;
 /*!40000 ALTER TABLE `vehiculos` DISABLE KEYS */;
-INSERT INTO `vehiculos` VALUES (1,'ABC123','Camion',5000.00,'2022','Chevrolet','disponible','2026-11-21 17:54:57','2026-11-21 17:54:57'),(2,'XYZ789','Furgon',2500.00,'2021','Renault','disponible','2026-11-21 17:54:57','2026-11-21 17:54:57'),(3,'DEF456','Camión',100.00,'55','ferr','mantenimiento','2026-12-05 01:01:42','2026-12-05 01:02:02');
+INSERT INTO `vehiculos` VALUES (1,'ABC123','Camion',5000.00,'2022','Chevrolet','disponible','2026-11-21 17:54:57','2026-11-21 17:54:57'),(2,'XYZ789','Furgon',2500.00,'2021','Renault','disponible','2026-11-21 17:54:57','2026-11-21 17:54:57');
 /*!40000 ALTER TABLE `vehiculos` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -66,4 +66,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04 16:21:58
+-- Dump completed on 2026-12-04 16:42:38
